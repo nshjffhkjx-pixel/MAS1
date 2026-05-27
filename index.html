@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>محطة الفضاء</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  body {
+    background: radial-gradient(ellipse at center, #1a1a2e 0%, #0f0f1e 50%, #000 100%);
+    overflow: hidden;
+    height: 100vh;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+  }
+
+  /* النجوم */
+  .stars {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: transparent url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg"><circle cx="2" cy="2" r="1" fill="white" opacity="0.8"/></svg>') repeat;
+    animation: starsMove 100s linear infinite;
+  }
+
+  @keyframes starsMove {
+    from { transform: translateY(0); }
+    to { transform: translateY(-1000px); }
+  }
+
+  /* المركبة */
+  .ship {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 200px;
+    height: 120px;
+    animation: float 6s ease-in-out infinite;
+    transition: all 1.2s ease;
+    cursor: pointer;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translate(-50%, -50%) translateY(0px) rotate(-2deg); }
+    50% { transform: translate(-50%, -50%) translateY(-20px) rotate(2deg); }
+  }
+
+  .ship-body {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #c0c0c0 0%, #e8e8e8 50%, #a0a0a0 100%);
+    border-radius: 50% 50% 40% 40%;
+    box-shadow: 0 0 40px rgba(0, 150, 255, 0.5), inset 0 -20px 30px rgba(0,0,0,0.3);
+    position: relative;
+  }
+
+  .ship-window {
+    position: absolute;
+    top: 30%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 40px;
+    background: radial-gradient(circle, #87CEEB 0%, #4682B4 100%);
+    border-radius: 50%;
+    box-shadow: inset 0 0 15px rgba(0,0,0,0.5);
+  }
+
+  .ship-light {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: #ff4444;
+    border-radius: 50%;
+    box-shadow: 0 0 15px #ff4444;
+    animation: blink 2s ease-in-out infinite;
+  }
+
+  .ship-light:nth-child(1) { top: 10px; left: 30px; }
+  .ship-light:nth-child(2) { top: 10px; right: 30px; animation-delay: 1s; }
+  .ship-light:nth-child(3) { bottom: 20px; left: 50%; transform: translateX(-50%); animation-delay: 0.5s; background: #44ff44; box-shadow: 0 0 15px #44ff44; }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  /* حالة الفتح */
+  .ship.open {
+    transform: translate(-50%, -50%) scale(1.3);
+    filter: brightness(1.5);
+  }
+
+  .ship.open .ship-light {
+    background: #00ffff;
+    box-shadow: 0 0 30px #00ffff;
+    animation: fastBlink 0.3s ease-in-out infinite;
+  }
+
+  @keyframes fastBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  /* الأزرار */
+  .controls {
+    position: absolute;
+    bottom: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 20px;
+    z-index: 10;
+  }
+
+  .btn {
+    padding: 15px 35px;
+    font-size: 18px;
+    font-weight: bold;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.5s;
+  }
+
+  .btn:hover::before {
+    left: 100%;
+  }
+
+  .btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6);
+  }
+
+  .btn:active {
+    transform: translateY(0px);
+  }
+
+  .btn.open-btn {
+    background: linear-gradient(135deg, #00d2ff 0%, #3a7bd5 100%);
+  }
+
+  /* نص */
+  .title {
+    position: absolute;
+    top: 15%;
+    left: 50%;
+    transform: translateX(-50%);
+    color: white;
+    font-size: 32px;
+    text-align: center;
+    text-shadow: 0 0 20px rgba(0, 150, 255, 0.8);
+    animation: glow 3s ease-in-out infinite;
+  }
+
+  @keyframes glow {
+    0%, 100% { text-shadow: 0 0 20px rgba(0, 150, 255, 0.8); }
+    50% { text-shadow: 0 0 40px rgba(0, 150, 255, 1); }
+  }
+
+</style>
+</head>
+<body>
+
+<div class="stars"></div>
+
+<div class="title">مرحباً بك في المحطة الفضائية</div>
+
+<div class="ship" id="ship">
+  <div class="ship-body">
+    <div class="ship-light"></div>
+    <div class="ship-light"></div>
+    <div class="ship-light"></div>
+    <div class="ship-window"></div>
+  </div>
+</div>
+
+<div class="controls">
+  <button class="btn open-btn" onclick="toggleShip()">فتح المركبة</button>
+  <button class="btn" onclick="alert('قريباً!')">الاستكشاف</button>
+</div>
+
+<script>
+  function toggleShip() {
+    const ship = document.getElementById('ship');
+    ship.classList.toggle('open');
+    
+    const btn = document.querySelector('.open-btn');
+    if (ship.classList.contains('open')) {
+      btn.textContent = 'إغلاق المركبة';
+    } else {
+      btn.textContent = 'فتح المركبة';
+    }
+  }
+</script>
+
+</body>
+</html>
